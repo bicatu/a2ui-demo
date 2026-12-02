@@ -1,0 +1,7 @@
+/node_modules/
+/dist/
+/medical-service/
+.env
+.env.*
+!.env.example
+*.log

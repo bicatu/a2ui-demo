@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "protocolVersion": "1.0",
+  "title": "Carewell Availability Calendar",
+  "description": "A Carewell calendar with grounded appointment availability and explicit date-selection actions.",
+  "catalogId": "https://carewell.local/a2ui/v1/catalog.json",
+  "components": {
+    "AvailabilityCalendar": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "const": "AvailabilityCalendar"
+        },
+        "doctorId": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Identifier of the clinician whose availability is shown."
+        },
+        "doctorName": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Display name of the clinician."
+        },
+        "specialty": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The clinician's medical specialty."
+        },
+        "rangeLabel": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Human-readable date range displayed by the calendar."
+        },
+        "days": {
+          "type": "array",
+          "description": "Local-calendar days with current available-slot counts. Available days carry a select_calendar_date action.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "$ref": "common_types.json#/$defs/DynamicString"
+              },
+              "dayNumber": {
+                "$ref": "common_types.json#/$defs/DynamicNumber"
+              },
+              "available": {
+                "$ref": "common_types.json#/$defs/DynamicBoolean"
+              },
+              "slotCount": {
+                "$ref": "common_types.json#/$defs/DynamicNumber"
+              },
+              "action": {
+                "$ref": "common_types.json#/$defs/Action",
+                "description": "Select this date through the renderer-to-agent action channel."
+              }
+            },
+            "required": [
+              "date",
+              "dayNumber",
+              "available",
+              "slotCount"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "component",
+        "doctorId",
+        "doctorName",
+        "specialty",
+        "rangeLabel",
+        "days"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/AvailabilityCalendar"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}
